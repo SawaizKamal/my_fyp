@@ -36,8 +36,28 @@ def download_youtube_video(url: str, output_path: str = "data/video.mp4") -> str
             # Download the video
             ydl.download([url])
         
-        print(f"✅ Video downloaded successfully to: {output_path}")
-        return output_path
+        # Find the actual downloaded file (yt-dlp might add extensions)
+        base_path = os.path.splitext(output_path)[0]  # Remove .mp4 extension
+        possible_extensions = ['.mp4', '.webm', '.mkv', '.avi']
+        
+        actual_file = None
+        for ext in possible_extensions:
+            test_path = base_path + ext
+            if os.path.exists(test_path):
+                actual_file = test_path
+                break
+            # Also check if yt-dlp added extension to the full path
+            test_path = output_path + ext
+            if os.path.exists(test_path):
+                actual_file = test_path
+                break
+        
+        if actual_file:
+            print(f"✅ Video downloaded successfully to: {actual_file}")
+            return actual_file
+        else:
+            print(f"❌ Could not find downloaded file. Expected: {output_path}")
+            raise Exception(f"Downloaded file not found at expected location: {output_path}")
         
     except yt_dlp.DownloadError as e:
         print(f"❌ Download error: {str(e)}")

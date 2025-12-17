@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import api from '../api/config';
 import VideoCard from '../components/VideoCard';
 
@@ -9,6 +10,7 @@ function SearchPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const navigate = useNavigate();
+  const { user, logout } = useAuth();
 
   const handleSearch = async (e) => {
     e.preventDefault();
@@ -35,12 +37,24 @@ function SearchPage() {
       <div className="container mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-8">
           <h1 className="text-3xl font-bold text-purple-400">VideoShortener</h1>
-          <button
-            onClick={() => navigate('/')}
-            className="text-gray-400 hover:text-white"
-          >
-            ← Back to Home
-          </button>
+          <div className="flex items-center gap-4">
+            <span className="text-gray-400">Welcome, {user?.username}</span>
+            <button
+              onClick={() => navigate('/')}
+              className="text-gray-400 hover:text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition"
+            >
+              Home
+            </button>
+            <button
+              onClick={() => {
+                logout();
+                navigate('/');
+              }}
+              className="text-gray-400 hover:text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition"
+            >
+              Logout
+            </button>
+          </div>
         </div>
 
         <form onSubmit={handleSearch} className="mb-8">

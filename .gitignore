@@ -17,6 +17,20 @@ backend/output/
 *.mp4
 *.webm
 
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Binary executables
+backend/ffmpeg.exe
+*.exe
+
+# Temporary directories
+ffmpeg_temp/
+temp/
+tmp/
+
 # Frontend
 frontend/node_modules/
 frontend/dist/

@@ -48,7 +48,10 @@ frontend/.vite/
 Thumbs.db
 *.log
 
-# Environment
+# Environment variables
 .env
 .env.local
+.env.*
+*.env
+!.env.example
 
